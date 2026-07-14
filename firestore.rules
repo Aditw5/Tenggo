@@ -1,0 +1,50 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownsUid(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function ownerFieldMatchesRequest() {
+      return signedIn() && request.resource.data.uid == request.auth.uid;
+    }
+
+    function existingOwnerMatchesRequest() {
+      return signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    function userPremiumFieldsUnchanged() {
+      return !request.resource.data.diff(resource.data).affectedKeys()
+        .hasAny(['isPremium', 'premiumType', 'premiumExpiredAt']);
+    }
+
+    match /users/{uid} {
+      allow read, delete: if ownsUid(uid);
+      allow create: if ownsUid(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.isPremium == false
+        && request.resource.data.premiumType == null
+        && request.resource.data.premiumExpiredAt == null;
+      allow update: if ownsUid(uid) && userPremiumFieldsUnchanged();
+    }
+
+    match /subscriptions/{subscriptionId} {
+      allow read, update, delete: if existingOwnerMatchesRequest();
+      allow create: if ownerFieldMatchesRequest();
+    }
+
+    match /purchase_history/{purchaseId} {
+      allow read, delete: if existingOwnerMatchesRequest();
+      allow create, update: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

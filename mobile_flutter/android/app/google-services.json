@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "1055575559910",
+    "project_id": "tenggo-mobile",
+    "storage_bucket": "tenggo-mobile.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1055575559910:android:dbe0312a8d33a241d53527",
+        "android_client_info": {
+          "package_name": "com.tenggo.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1055575559910-p370fkdqg1jjapai3vllic14rnjkoj6a.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.tenggo.app",
+            "certificate_hash": "94f701e0408de35352ee56d8fd8be07ec56e9292"
+          }
+        },
+        {
+          "client_id": "1055575559910-1mbkhjngvsmagrsjohvqsbg0n7o01o7d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBIcMxxebh6zpmT1o_70sNTQYjcfAXAE2Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1055575559910-1mbkhjngvsmagrsjohvqsbg0n7o01o7d.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1055575559910-5esf24cfojitbnvs3lanvktmiuj90qsi.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.tenggo.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
